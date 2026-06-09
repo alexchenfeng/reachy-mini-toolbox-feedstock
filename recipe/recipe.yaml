@@ -1,0 +1,58 @@
+context:
+  version: 1.1.2
+  build_number: '0'
+
+package:
+  name: reachy-mini-toolbox
+  version: ${{ version }}
+
+source:
+- url: https://pypi.org/packages/source/r/reachy-mini-toolbox/reachy_mini_toolbox-${{ version }}.tar.gz
+  sha256: 0f9d7591e40cc9a5a19e01a32301b67a04e7dcc5af49e7b45adb85065ec37e56
+
+build:
+  number: ${{ build_number }}
+  script: ${{ PYTHON }} -m pip install .
+  noarch: python
+
+requirements:
+  host:
+  - python >=3.8
+  - setuptools
+  - pip
+  run:
+  - python >=3.8
+  # - pytest  # extra == "dev"
+  # - ruff ==0.12.0 # extra == "dev"
+  # - mediapipe ==0.10.14 # extra == "vision"
+  # - opencv-python <=5.0 # extra == "vision"
+  # - soundfile ==0.13.1 # extra == "moves"
+  # - sounddevice ==0.5.1 # extra == "moves"
+
+tests:
+- python:
+    imports:
+    - reachy_mini_toolbox
+    pip_check: true
+
+about:
+  description: |
+    # Reachy Mini Toolbox
+
+    ## Installation
+
+    ```bash
+    pip install -e .
+    ```
+
+    ### Install sub tools
+
+    ```bash
+    pip install -e .[vision]
+    ```
+
+    ## Examples
+
+    You need to have the `reachy_mini` package installed in the same venv to run the examples.
+  license_file:
+  - LICENSE
